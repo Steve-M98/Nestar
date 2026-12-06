@@ -1,11 +1,11 @@
 {
-  "extends": "../../tsconfig.json",
-  "compilerOptions": {
-    "declaration": false,
-    "rootDir": "./src",
-    "outDir": "../../dist/apps/nestar-api",
-    "tsBuildInfoFile": "../../dist/apps/nestar-api/tsconfig.app.tsbuildinfo"
-  },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
+	"extends": "../../tsconfig.json",
+	"compilerOptions": {
+		"declaration": false,
+		"rootDir": "./src",
+		"outDir": "../../dist/apps/nestar-api",
+		"tsBuildInfoFile": "../../dist/apps/nestar-api/tsconfig.app.tsbuildinfo"
+	},
+	"include": ["src/**/*"],
+	"exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
 }
