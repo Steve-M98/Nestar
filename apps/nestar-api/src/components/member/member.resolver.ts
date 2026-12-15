@@ -9,6 +9,7 @@ import type { ObjectId } from 'mongoose';
 import { MemberType } from '../../libs/enums/member.enum';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { RolesGuard } from '../auth/guards/roles.guard';
+import { MemberUpdate } from '../../libs/dto/member/member.update';
 
 @Resolver()
 export class MemberResolver {
@@ -17,22 +18,28 @@ export class MemberResolver {
 	@Mutation(() => Member)
 	public async signup(@Args('input') input: MemberInput): Promise<Member> {
 		console.log('Mutation: signup');
-		return this.memberService.signup(input);
+		return await this.memberService.signup(input);
 	}
 	/* ******************************************************** */
 
 	@Mutation(() => Member)
 	public async login(@Args('input') input: LoginInput): Promise<Member> {
 		console.log('Mutation: login');
-		return this.memberService.login(input);
+		return await this.memberService.login(input);
 	}
 
 	/* ******************************************************** */
 	@UseGuards(AuthGuard)
-	@Mutation(() => String)
-	public async updateMember(@AuthMember('_id') memberId: ObjectId): Promise<string> {
+	@Mutation(() => Member)
+	public async updateMember(
+		// SAVOL nega updateMemberda memberni typni ham ozgartirishga
+		@AuthMember('_id') memberId: ObjectId, //imkon beryapmiz bu api orqali user kirib ozini admin qilib olishi mumkibnku
+		@Args('input') input: MemberUpdate,
+	): Promise<Member> {
 		console.log('Mutation: updateMember');
-		return this.memberService.updateMember();
+		delete (input as Partial<MemberUpdate>)._id;
+		// delete input._id; <= bu ishlamadi typescript xato berdi
+		return await this.memberService.updateMember(memberId, input);
 	}
 
 	/* ******************************************************** */
@@ -59,7 +66,7 @@ export class MemberResolver {
 	@Query(() => String)
 	public async getMember(): Promise<string> {
 		console.log('Query: getMember');
-		return this.memberService.getMember();
+		return await this.memberService.getMember();
 	}
 
 	/* ******************************************************** */
@@ -71,7 +78,7 @@ export class MemberResolver {
 	@UseGuards(RolesGuard)
 	@Mutation(() => String)
 	public async getAllMembersByAdmin(): Promise<string> {
-		return this.memberService.getAllMembersByAdmin();
+		return await this.memberService.getAllMembersByAdmin();
 	}
 
 	/* ******************************************************** */
@@ -80,6 +87,6 @@ export class MemberResolver {
 	@Mutation(() => String)
 	public async updateMemberByAdmin(): Promise<string> {
 		console.log('Mutation: updateMemberByAdmin');
-		return this.memberService.updateMemberByAdmin();
+		return await this.memberService.updateMemberByAdmin();
 	}
 }
