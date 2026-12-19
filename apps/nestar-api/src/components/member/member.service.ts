@@ -146,6 +146,7 @@ export class MemberService {
 				{ $sort: sort },
 				{
 					$facet: {
+						// bir nech axil malumotlarni data basedan bitta sorovda olib kelish uchun kerak
 						list: [{ $skip: (input.page - 1) * input.limit }, { $limit: input.limit }],
 						metaCounter: [{ $count: 'total' }],
 					},
