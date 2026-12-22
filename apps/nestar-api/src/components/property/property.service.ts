@@ -76,15 +76,6 @@ export class PropertyService {
 
 	/** ****************************************************** **/
 
-	public async propertyStatsEditor(input: StatisticModifier): Promise<Property> {
-		const { _id, targetKey, modifier } = input;
-		return await this.propertyModel
-			.findByIdAndUpdate(_id, { $inc: { [targetKey]: modifier } }, { new: true })
-			.exec();
-	}
-
-	/** ****************************************************** **/
-
 	public async updateProperty(memberId: ObjectId, input: PropertyUpdate): Promise<Property> {
 		let { propertyStatus, soldAt, deletedAt } = input;
 		const search: T = {
@@ -179,13 +170,9 @@ export class PropertyService {
 
 	/** ****************************************************** **/
 
-	public async getAgentProperties(
-		memberId: ObjectId,
-		input: AgentPropertiesInquiry,
-	): Promise<Properties> {
+	public async getAgentProperties(memberId: ObjectId, input: AgentPropertiesInquiry): Promise<Properties> {
 		const { propertyStatus } = input.search;
-		if (propertyStatus === PropertyStatus.DELETE)
-			throw new BadRequestException(Message.NOT_ALLOWED_REQUEST);
+		if (propertyStatus === PropertyStatus.DELETE) throw new BadRequestException(Message.NOT_ALLOWED_REQUEST);
 		const match: T = {
 			memberId: memberId,
 			propertyStatus: propertyStatus ?? { $ne: PropertyStatus.DELETE }, // DELETE dan tashqari hamma statuslarni ol deyildi
@@ -283,5 +270,14 @@ export class PropertyService {
 		if (!result) throw new InternalServerErrorException(Message.REMOVE_FAILED);
 
 		return result;
+	}
+
+	/** ****************************************************** **/
+
+	public async propertyStatsEditor(input: StatisticModifier): Promise<Property> {
+		const { _id, targetKey, modifier } = input;
+		return await this.propertyModel
+			.findByIdAndUpdate(_id, { $inc: { [targetKey]: modifier } }, { new: true })
+			.exec();
 	}
 }
