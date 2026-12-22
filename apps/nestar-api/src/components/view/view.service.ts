@@ -16,6 +16,7 @@ export class ViewService {
 			return await this.viewModel.create(input);
 		} else return null;
 	}
+
 	private async checkViewExistence(input: ViewInput): Promise<View | null> {
 		const { memberId, viewRefId } = input;
 		const search: T = { memberId: memberId, viewRefId: viewRefId };
