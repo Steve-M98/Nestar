@@ -1,11 +1,6 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { MemberService } from './member.service';
-import {
-	AgentsInquiry,
-	LoginInput,
-	MemberInput,
-	MembersInquiry,
-} from '../../libs/dto/member/member.input';
+import { AgentsInquiry, LoginInput, MemberInput, MembersInquiry } from '../../libs/dto/member/member.input';
 import { Member, Members } from '../../libs/dto/member/member';
 import {
 	BadGatewayException,
@@ -47,9 +42,9 @@ export class MemberResolver {
 	@UseGuards(AuthGuard)
 	@Mutation(() => Member)
 	public async updateMember(
-		// SAVOL nega updateMemberda memberni typni ham ozgartirishga
+		// SAVOL nega updateMemberda memberni typeni ham ozgartirishga
 		@AuthMember('_id') memberId: ObjectId, //imkon beryapmiz bu api orqali user kirib ozini admin qilib olishi mumkibnku
-		@Args('input') input: MemberUpdate,
+		@Args('input') input: MemberUpdate, // shuni ozimni proyektimda togrilab ketaman. agent ozini admin qilib olyapti
 	): Promise<Member> {
 		console.log('Mutation: updateMember');
 		delete (input as Partial<MemberUpdate>)._id;
