@@ -79,8 +79,8 @@ export class BoardArticleService {
 					_id: _id,
 					memberId: memberId,
 					articleStatus: BoardArticleStatus.ACTIVE,
-				},
-				input,
+				}, // shu yerda article statusini qoyilmasa databaseda qanday ozgarish bolsa memberArticle ni kamaytirib yuboradi
+				input, // shuning uchun update bolishidan oldin va updatedan kkeyin holati Delete boslsa keyin memberArticlni kamaytiradigan qilib yozish kerak
 				{ new: true },
 			)
 			.exec();
