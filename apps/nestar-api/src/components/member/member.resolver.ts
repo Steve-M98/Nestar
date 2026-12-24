@@ -72,7 +72,7 @@ export class MemberResolver {
 	}
 
 	/* ******************************************************** */
-	@UseGuards(WithoutGuard) // withOutGuard => aut bollmagan userni ham keyinga otkazadia id ni null ga tenglab
+	@UseGuards(WithoutGuard) // withOutGuard => aut bollmagan userni ham keyinga otkazadi id ni null ga tenglab
 	@Query(() => Member)
 	public async getMember(
 		@Args('memberId') input: string,

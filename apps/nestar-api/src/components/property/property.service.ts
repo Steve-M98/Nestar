@@ -73,6 +73,8 @@ export class PropertyService {
 				targetProperty.propertyViews++;
 			}
 			// meLiked
+			const likeInput = { memberId: memberId, likeRefId: propertyId, likeGroup: LikeGroup.PROPERTY };
+			targetProperty.meLiked = await this.likeService.checkLikeExistence(likeInput);
 		}
 		targetProperty.memberData = await this.memberService.getMember(null, targetProperty.memberId);
 		return targetProperty; // getMember(null, ...) null ni ma'nosi bu yerda propertryni viewni oshirish kerak
