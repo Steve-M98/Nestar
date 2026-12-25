@@ -6,6 +6,7 @@ import {
 	PropertyInput,
 	PropertiesInquiry,
 	AllPropertiesInquiry,
+	OrdinaryInquiry,
 } from '../../libs/dto/property/property.input';
 import { Properties, Property } from '../../libs/dto/property/property';
 import { Direction, Message } from '../../libs/enums/common.enum';
@@ -173,6 +174,12 @@ export class PropertyService {
 				return { [ele]: true };
 			});
 		}
+	}
+
+	/** ****************************************************** **/
+
+	public async getFavorites(memberId: ObjectId, input: OrdinaryInquiry): Promise<Properties> {
+		return await this.likeService.getFavoriteProperties(memberId, input);
 	}
 
 	/** ****************************************************** **/
