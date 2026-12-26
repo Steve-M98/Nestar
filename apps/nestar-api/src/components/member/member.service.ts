@@ -111,7 +111,6 @@ export class MemberService {
 				likeGroup: LikeGroup.MEMBER,
 			};
 			targetMember.meLiked = await this.likeService.checkLikeExistence(likeInput);
-
 			targetMember.meFollowed = await this.checkSubscription(memberId, targetId);
 		}
 
@@ -163,7 +162,7 @@ export class MemberService {
 
 	public async likeTargetMember(memberId: ObjectId, likeRefId: ObjectId): Promise<Member> {
 		const target: Member = await this.memberModel
-			.findOne({ _id: likeRefId, memberStatus: MemberStatus.ACTIVE })
+			.findOne({ _id: likeRefId, memberStatus: MemberStatus.ACTIVE }) // shu yerda find ichidagi _id ni memberId deb tushunish kerakmi
 			.exec();
 		if (!target) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 		const input: LikeInput = {
